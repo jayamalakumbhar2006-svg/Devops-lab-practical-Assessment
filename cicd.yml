@@ -1,0 +1,21 @@
+mkdir -p .github\workflows
+
+@"
+name: Basic CI Pipeline
+
+on:
+  push:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run basic command
+        run: |
+          echo "Pipeline triggered on push!"
+          python3 app.py
+"@ | Set-Content -Path .github\workflows\ci.yml
